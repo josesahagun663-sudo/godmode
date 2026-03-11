@@ -1,0 +1,44 @@
+-- GodMode Button Movible
+
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+-- Crear GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0,120,0,50)
+Frame.Position = UDim2.new(0.4,0,0.4,0)
+Frame.BackgroundTransparency = 1
+Frame.Active = true
+Frame.Draggable = true
+
+local Button = Instance.new("TextButton")
+Button.Parent = Frame
+Button.Size = UDim2.new(1,0,1,0)
+Button.BackgroundColor3 = Color3.fromRGB(0,120,255)
+Button.Text = "GODMODE"
+Button.TextColor3 = Color3.fromRGB(255,255,255)
+Button.TextScaled = true
+
+local god = false
+
+Button.MouseButton1Click:Connect(function()
+    god = not god
+
+    if god then
+        Button.Text = "GOD ON"
+        if char and char:FindFirstChild("Humanoid") then
+            char.Humanoid.MaxHealth = math.huge
+            char.Humanoid.Health = math.huge
+        end
+    else
+        Button.Text = "GOD OFF"
+        if char and char:FindFirstChild("Humanoid") then
+            char.Humanoid.MaxHealth = 100
+            char.Humanoid.Health = 100
+        end
+    end
+end)
